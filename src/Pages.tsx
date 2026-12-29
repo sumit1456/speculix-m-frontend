@@ -119,8 +119,7 @@ export function Preview({design,rows,index,select,saved}:PreviewProps){
         </div>
         <div ref={paper} className="canvas"><Report row={row} {...design} sample={!rows.length}/></div>
         <div className="actions">
-          {saved?<><button onClick={()=>downloadHTML(paper.current!.firstElementChild as HTMLElement)}>Download HTML</button>
-            {rows.length>1 && <button onClick={()=>print(false)}>Print selected</button>}
+          {saved?<>{rows.length>1 && <button onClick={()=>print(false)}>Print selected</button>}
             <button onClick={()=>print(true)}>{rows.length>1?'Print all':'Print'}</button>
             {selected?.status==='completed' && <a className="primary" download href={REPORTS_URL+'/'+saved+'/jobs/'+selected.report_id+'/pdf'}>
               <Icon name="download"/>Download PDF
