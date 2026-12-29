@@ -1,0 +1,13 @@
+.generation {padding:18px 24px;margin:0 0 22px}
+.job-summary,.job-actions {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.job-summary {color:#52657d;font-size:13px}
+.job-summary h2,.job-summary b {color:#14243d}
+.job-actions {margin-left:auto;color:#006c85}
+.generation progress {display:block;width:100%;height:10px;accent-color:#0086a5;margin:16px 0 12px}
+.roster .job-state {text-transform:capitalize;font-weight:600;color:#64748b}
+.roster .completed {color:#00705a}
+.roster .failed,.roster .cancelled {color:#a13a26}
+@media(max-width:680px){
+  .generation{padding:16px}
+  .job-actions{margin:0}
+}
