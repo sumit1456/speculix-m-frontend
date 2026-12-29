@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {request} from './api'
+import {REPORTS_URL,request} from './api'
 import {Icon} from './Icon'
 import './generation.css'
 
@@ -56,7 +56,7 @@ export function useGeneration(batch?:number){
         <div className="job-actions">
           {remaining>0 && <button disabled={busy} onClick={()=>change('cancel')}>Cancel unfinished</button>}
           {(counts.failed+counts.cancelled)>0 && <button disabled={busy} onClick={()=>change('retry')}>Retry unfinished</button>}
-          {counts.completed>0 && <a className="primary" download href={'/api/reports/'+batch+'/download'}>
+          {counts.completed>0 && <a className="primary" download href={REPORTS_URL+'/'+batch+'/download'}>
             <Icon name="download"/>{counts.completed===total?'Download ZIP':'Download ready PDFs'}
           </a>}
         </div>

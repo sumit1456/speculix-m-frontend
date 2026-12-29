@@ -5,7 +5,7 @@ import {createPortal,flushSync} from 'react-dom'
 import {Link,useParams,useSearchParams} from 'react-router-dom'
 import {Report,type Design} from './Report'
 import {sample} from './data'
-import {type Saved,toRows} from './api'
+import {REPORTS_URL,type Saved,toRows} from './api'
 import {useApi} from './History'
 import {Icon} from './Icon'
 import {reportDocument} from './document'
@@ -122,7 +122,7 @@ export function Preview({design,rows,index,select,saved}:PreviewProps){
           {saved?<><button onClick={()=>downloadHTML(paper.current!.firstElementChild as HTMLElement)}>Download HTML</button>
             {rows.length>1 && <button onClick={()=>print(false)}>Print selected</button>}
             <button onClick={()=>print(true)}>{rows.length>1?'Print all':'Print'}</button>
-            {selected?.status==='completed' && <a className="primary" download href={'/api/reports/'+saved+'/jobs/'+selected.report_id+'/pdf'}>
+            {selected?.status==='completed' && <a className="primary" download href={REPORTS_URL+'/'+saved+'/jobs/'+selected.report_id+'/pdf'}>
               <Icon name="download"/>Download PDF
             </a>}</>:
             <Link className="primary" to={routes.generate}>Continue in editor <Icon name="right"/></Link>}

@@ -16,12 +16,12 @@ test('scores and bands use the report limits', () => {
   assert.ok(sample.every(valid))
 })
 
-import {saveReports,toRows} from '../src/api.ts'
+import {REPORTS_URL,saveReports,toRows} from '../src/api.ts'
 
 test('generation submits ordered numeric scores and reopens the same student', async t=>{
   let payload
   t.mock.method(globalThis,'fetch',async(path,options)=>{
-    assert.equal(path,'/api/reports')
+    assert.equal(path,REPORTS_URL)
     assert.equal(options.method,'POST')
     payload=JSON.parse(options.body)
     return Response.json({id:5},{status:201})
